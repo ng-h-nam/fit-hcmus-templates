@@ -1,0 +1,82 @@
+\section{Thuật toán và cài đặt}
+
+\begin{frame}{Mô hình hóa bài toán}
+  \begin{block}{Định nghĩa}
+    Gọi $X$ là tập dữ liệu đầu vào, $f_{\theta}$ là phương pháp với tham số
+    $\theta$, và $Y$ là kết quả cần ước lượng.
+  \end{block}
+  \begin{equation}
+    \hat{Y}=f_{\theta}(X), \qquad
+    \theta^{*}=\arg\min_{\theta\in\Theta}\mathcal{L}(Y,\hat{Y})
+  \end{equation}
+  \begin{align*}
+    \text{Mục tiêu:}\quad &\min_{\theta\in\Theta}\mathcal{L}(Y,f_{\theta}(X)),\\
+    \text{Ràng buộc:}\quad &\theta\in\Theta,\qquad X\in\mathcal{D}.
+  \end{align*}
+  \begin{exampleblock}{Ví dụ minh họa}
+    Thay ký hiệu, hàm mục tiêu và ràng buộc bằng mô hình thực tế của đề tài.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Thuật toán mẫu}
+  \small
+  \begin{algorithm}[H]
+    \caption{Quy trình xử lý tổng quát}
+    \begin{algorithmic}[1]
+      \Require Tập dữ liệu $X$, cấu hình phương pháp $\theta$
+      \Ensure Kết quả xử lý $Y$
+      \State Khởi tạo $Y \gets \emptyset$
+      \For{mỗi phần tử $x \in X$}
+        \State Kiểm tra và chuẩn hóa $x$
+        \If{$x$ thỏa điều kiện hợp lệ}
+          \State Tính kết quả trung gian bằng $f_{\theta}(x)$
+          \State Bổ sung kết quả vào $Y$
+        \Else
+          \State Ghi nhận trường hợp cần xử lý
+        \EndIf
+      \EndFor
+      \State \Return $Y$
+    \end{algorithmic}
+  \end{algorithm}
+  \vspace{-0.5em}
+  {\scriptsize Cập nhật giả mã, điều kiện dừng và độ phức tạp theo cài đặt.}
+\end{frame}
+
+\begin{frame}[fragile]{Mẫu mã nguồn Python}
+  \begin{carboncode}[recommend.py]{style=pythonstyle}
+def process(items):
+    """Xu ly danh sach dau vao theo quy tac da chon."""
+    results = []
+    for item in items:
+        if is_valid(item):
+            results.append(transform(item))
+    return results
+  \end{carboncode}
+\end{frame}
+
+\begin{frame}[fragile]{Mẫu mã nguồn C++}
+  \begin{carboncode}[main.cpp]{style=cppstyle}
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> nums = {1, 2, 3};
+    for (auto x : nums) {
+        std::cout << x << " ";
+    }
+    return 0;
+}
+  \end{carboncode}
+\end{frame}
+
+\begin{frame}[fragile]{Mẫu mã nguồn SQL}
+  \begin{carboncode}[query.sql]{style=sqlstyle}
+SELECT s.id, s.full_name, COUNT(p.project_id) AS total_projects
+FROM students AS s
+LEFT JOIN projects AS p ON s.id = p.student_id
+WHERE s.faculty = 'FIT'
+  AND p.year >= 2026
+GROUP BY s.id, s.full_name
+ORDER BY total_projects DESC;
+  \end{carboncode}
+\end{frame}

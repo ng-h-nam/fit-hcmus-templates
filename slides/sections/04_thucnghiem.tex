@@ -1,0 +1,87 @@
+\section{Thực nghiệm và kết quả}
+
+\begin{frame}{Thiết lập thực nghiệm}
+  \begin{itemize}
+    \item Dữ liệu: \todo{nguồn, quy mô, cách chia tập và tiền xử lý}.
+    \item Môi trường: \todo{phần cứng, phần mềm và phiên bản}.
+    \item Chỉ số: \todo{định nghĩa chỉ số và cách diễn giải}.
+  \end{itemize}
+  \begin{block}{Nguyên tắc so sánh}
+    Giữ điều kiện đánh giá nhất quán; nêu rõ thiết lập, đơn vị đo và cách tổng
+    hợp kết quả.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Bảng kết quả thực nghiệm}
+  \centering
+  \scriptsize
+  \resizebox{\linewidth}{!}{%
+    \begin{tabular}{lrrrrr}
+      \toprule
+      Phương pháp & Chỉ số A & Chỉ số B & Thời gian (s) & Bộ nhớ (MB) & Ghi chú \\
+      \midrule
+      Phương án cơ sở & -- & -- & -- & -- & \todo{mô tả ngắn} \\
+      Phương án đề xuất & -- & -- & -- & -- & \todo{mô tả ngắn} \\
+      Tham chiếu & -- & -- & -- & -- & \todo{nguồn so sánh} \\
+      \bottomrule
+    \end{tabular}%
+  }
+  \vspace{0.4em}
+  {\scriptsize Thay dấu gạch bằng số đo và ghi rõ đơn vị, số lần chạy hoặc độ
+  phân tán khi cần.}
+\end{frame}
+
+\begin{frame}{Ma trận so sánh phương án}
+  \centering
+  \footnotesize
+  \resizebox{\linewidth}{!}{%
+    \begin{tabularx}{\linewidth}{lYYY}
+      \toprule
+      Tiêu chí & Phương án A & Phương án B & Phương án đề xuất \\
+      \midrule
+      Độ chính xác / chất lượng & \todo{đánh giá} & \todo{đánh giá} & \todo{đánh giá} \\
+      Chi phí tài nguyên & \todo{đánh giá} & \todo{đánh giá} & \todo{đánh giá} \\
+      Khả năng mở rộng & \todo{đánh giá} & \todo{đánh giá} & \todo{đánh giá} \\
+      Hạn chế chính & \todo{mô tả} & \todo{mô tả} & \todo{mô tả} \\
+      \bottomrule
+    \end{tabularx}%
+  }
+\end{frame}
+
+\begin{frame}{Minh họa kết quả}
+  \centering
+  \IfFileExists{Resources/images/minhhoa.png}{%
+    \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{Resources/images/minhhoa.png}%
+  }{%
+    \fbox{\parbox[c][0.42\textheight][c]{0.86\linewidth}{\centering
+      Hình minh họa kết quả\\[0.4em]
+      {\scriptsize Thêm ảnh vào Resources/images/minhhoa.png}}}%
+  }
+\end{frame}
+
+\begin{frame}{Đối chiếu hình ảnh}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \IfFileExists{Resources/images/phuong-an-a.png}{%
+        \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{Resources/images/phuong-an-a.png}%
+      }{%
+        \fbox{\parbox[c][0.34\textheight][c]{0.84\linewidth}{\centering
+          Phương án A\\{\scriptsize Resources/images/phuong-an-a.png}}}%
+      }
+      \par\vspace{0.35em}
+      {\scriptsize Phương án A}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \IfFileExists{Resources/images/phuong-an-b.png}{%
+        \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{Resources/images/phuong-an-b.png}%
+      }{%
+        \fbox{\parbox[c][0.34\textheight][c]{0.84\linewidth}{\centering
+          Phương án B\\{\scriptsize Resources/images/phuong-an-b.png}}}%
+      }
+      \par\vspace{0.35em}
+      {\scriptsize Phương án B}
+    \end{column}
+  \end{columns}
+\end{frame}

@@ -32,6 +32,7 @@
 *.vrb
 *.xdv
 *.dvi
+*.listing
 *.ps
 *.pyg
 _minted-*/

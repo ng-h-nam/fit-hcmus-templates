@@ -1,0 +1,203 @@
+% Template: FIT-HCMUS LaTeX Templates
+% Author: Hoang-Nam Nguyen
+% Source: https://github.com/ng-h-nam/fit-hcmus-templates
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \usepackage[vietnamese]{babel}
+\fi
+
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[protrusion=false]{microtype}
+
+\definecolor{primaryblue}{RGB}{0,51,102}
+\definecolor{lightblue}{RGB}{230,240,250}
+\definecolor{neutralbg}{RGB}{212,210,210} % Mau nen chung cho cac khung noi dung
+\definecolor{tealbg}{RGB}{235,246,245}
+\definecolor{accentteal}{RGB}{22,105,117}
+\definecolor{warnfg}{RGB}{142,81,0}
+\definecolor{warnbg}{RGB}{255,246,226}
+\definecolor{darkgray}{RGB}{65,72,78}
+\definecolor{bordergray}{RGB}{149,154,159}
+\definecolor{bglight}{RGB}{250,251,252}
+
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\useinnertheme{circles}
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{frametitle}{fg=white,bg=primaryblue}
+\setbeamercolor{block title}{fg=white,bg=primaryblue}
+\setbeamercolor{block body}{fg=darkgray,bg=neutralbg}
+\setbeamercolor{block title alerted}{fg=white,bg=warnfg}
+\setbeamercolor{block body alerted}{fg=darkgray,bg=neutralbg}
+\setbeamercolor{block title example}{fg=white,bg=accentteal}
+\setbeamercolor{block body example}{fg=darkgray,bg=neutralbg}
+\setbeamercolor{section in toc}{fg=primaryblue}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{accentteal}\raise0.15ex\hbox{\small$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\color{accentteal}\raise0.15ex\hbox{\tiny$\blacktriangleright$}}
+\setbeamercolor{background canvas}{bg=bglight}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.0ex,dp=1.25ex,leftskip=0.35cm,rightskip=0.35cm]{frametitle}
+    \usebeamerfont{frametitle}%
+    \strut\insertframetitle\strut
+  \end{beamercolorbox}%
+}
+
+\setbeamercolor{author in head/foot}{fg=white,bg=primaryblue}
+\setbeamercolor{title in head/foot}{fg=white,bg=primaryblue}
+\setbeamercolor{date in head/foot}{fg=white,bg=primaryblue}
+\setbeamerfont{author in head/foot}{size=\scriptsize}
+\setbeamerfont{title in head/foot}{size=\scriptsize}
+\setbeamerfont{date in head/foot}{size=\scriptsize}
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=.36\paperwidth,ht=2.5ex,dp=1ex,leftskip=0.6em,rightskip=0.4em]{title in head/foot}
+      \usebeamerfont{title in head/foot}\insertshortinstitute
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.36\paperwidth,ht=2.5ex,dp=1ex,leftskip=0.4em,rightskip=0.4em,center]{author in head/foot}
+      \usebeamerfont{author in head/foot}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.28\paperwidth,ht=2.5ex,dp=1ex,leftskip=0.2em,rightskip=0.6em,right]{date in head/foot}
+      \usebeamerfont{date in head/foot}\insertshortdate\quad Trang \insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\todo}[1]{\textcolor{warnfg}{\textbf{[CẦN BỔ SUNG: #1]}}}
+\newcommand{\statusdone}{\textcolor{accentteal}{\textbf{Hoàn thành}}}
+\newcommand{\statuspartial}{\textcolor{warnfg}{\textbf{Đang thực hiện}}}
+\newcommand{\statuspending}{\textcolor{darkgray}{\textbf{Chưa thực hiện}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\floatname{algorithm}{Thuật toán}
+\algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}
+\algrenewcommand\algorithmicensure{\textbf{Đầu ra:}}
+\algrenewcommand\algorithmicif{\textbf{nếu}}
+\algrenewcommand\algorithmicthen{\textbf{thì}}
+\algrenewcommand\algorithmicelse{\textbf{ngược lại}}
+\algrenewcommand\algorithmicend{\textbf{kết thúc}}
+\algrenewcommand\algorithmicfor{\textbf{với}}
+\algrenewcommand\algorithmicdo{\textbf{thực hiện}}
+\algrenewcommand\algorithmicreturn{\textbf{trả về}}
+
+\definecolor{carbonbg}{HTML}{121212}      % Nen den
+\definecolor{carbonfg}{HTML}{F5F5F5}      % Chu chinh trang sang
+\definecolor{carbonkw}{HTML}{C792EA}      % Tu khoa
+\definecolor{carbonkw2}{HTML}{4FC3F7}     % Tu khoa phu / kieu du lieu
+\definecolor{carbonstr}{HTML}{7CE38B}     % Chuoi
+\definecolor{carboncm}{HTML}{9E9E9E}      % Comment
+\definecolor{carbonnum}{HTML}{FFD54F}     % SQL / nhan vang sang
+\definecolor{dotred}{HTML}{FF5F56}
+\definecolor{dotyellow}{HTML}{FFBD2E}
+\definecolor{dotgreen}{HTML}{27C93F}
+
+\renewcommand{\lstlistingname}{Mã nguồn}
+
+\lstdefinestyle{carbonbase}{
+  basicstyle=\sffamily\small\color{carbonfg},
+  commentstyle=\color{carboncm}\itshape,
+  stringstyle=\color{carbonstr},
+  keywordstyle=\color{carbonkw}\bfseries,
+  keywordstyle=[2]\color{carbonkw2}\bfseries,
+  numbers=none,
+  breaklines=true,
+  keepspaces=true,
+  showstringspaces=false,
+  mathescape=false,
+  tabsize=4,
+  columns=flexible,
+  aboveskip=0pt,
+  belowskip=0pt
+}
+
+\lstdefinestyle{pythonstyle}{
+  style=carbonbase,
+  language=Python,
+  morekeywords=[2]{self,True,False,None,len,range,print,int,float,bool,str,List,Tuple,Any}
+}
+
+\lstdefinestyle{cppstyle}{
+  style=carbonbase,
+  language=C++,
+  morekeywords=[2]{std,vector,string,cout,cin,endl,map,unordered_map,pair,auto,nullptr}
+}
+
+\lstdefinelanguage{SQL}{
+  morekeywords={SELECT,FROM,WHERE,JOIN,LEFT,RIGHT,INNER,ON,INSERT,INTO,VALUES,UPDATE,SET,DELETE,CREATE,TABLE,PRIMARY,KEY,ORDER,BY,GROUP,AS,AND,OR,NULL,NOT},
+  sensitive=false,
+  morecomment=[l]{--},
+  morestring=[b]'
+}
+\lstdefinestyle{sqlstyle}{
+  style=carbonbase,
+  language=SQL,
+  keywordstyle=\color{carbonnum}\bfseries
+}
+
+\lstset{style=carbonbase}
+
+\newtcblisting{carboncode}[2][]{
+  enhanced,
+  listing only,
+  colback=carbonbg,
+  colframe=carbonbg,
+  arc=6pt,
+  boxrule=0pt,
+  drop fuzzy shadow=black!35,
+  left=12pt, right=12pt, top=6pt, bottom=10pt,
+  before upper={\par\vspace{2pt}},
+  title={%
+    \begin{tikzpicture}[baseline=-0.5ex]
+      \fill[dotred]    (0,0)    circle (3.2pt);
+      \fill[dotyellow] (11pt,0) circle (3.2pt);
+      \fill[dotgreen]  (22pt,0) circle (3.2pt);
+    \end{tikzpicture}%
+    \hfill{\scriptsize\color{carbonfg!70}#1}\hfill\phantom{\rule{25pt}{0pt}}%
+  },
+  coltitle=carbonfg,
+  colbacktitle=carbonbg,
+  toptitle=7pt,
+  bottomtitle=2pt,
+  listing options={#2}
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primaryblue,
+  urlcolor=accentteal,
+  citecolor=primaryblue,
+  pdfborder={0 0 0}
+}
+
+\AtBeginSection[]{%
+  \begin{frame}{Nội dung}
+    \tableofcontents[currentsection,hideallsubsections]
+  \end{frame}
+}
+
+\setbeamertemplate{frametitle continuation}{}
+\setbeamertemplate{bibliography item}{\insertbiblabel}

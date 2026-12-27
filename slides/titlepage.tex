@@ -1,0 +1,52 @@
+\begin{frame}[plain,noframenumbering]
+  \vspace*{0.85cm}
+  \centering
+  {\footnotesize\bfseries\insertinstitute\par}
+  \vspace{0.15cm}
+  \IfFileExists{Resources/HCMUSlogo.jpg}{%
+    \includegraphics[height=1.6cm]{Resources/HCMUSlogo.jpg}%
+  }{%
+    \fbox{\parbox[c][1.5cm][c]{0.24\textwidth}{\centering Logo HCMUS}}%
+  }
+  \par\vspace{0.2cm}
+  \setbeamercolor{cover title box}{fg=white,bg=primaryblue}
+  \begin{beamerboxesrounded}[shadow=true,upper=cover title box,lower=cover title box,width=.96\paperwidth]{}
+    \centering
+    \usebeamerfont{title}\bfseries
+    \parbox[c]{.9\paperwidth}{\centering\tendetai}
+  \end{beamerboxesrounded}
+
+  % Giảm khoảng cách để 2 hộp gần khung đề tài hơn
+  \par\vspace{0.22cm}
+  \setbeamercolor{cover people box}{fg=darkgray,bg=white}
+  \noindent\makebox[\textwidth][c]{%
+    \begin{minipage}{.92\paperwidth}
+      \begin{minipage}[t]{.48\linewidth}
+        \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=0.6em,center]{cover people box}
+          {\small\bfseries\color{primaryblue} Sinh viên thực hiện}\\[0.25em]
+          \small\danhsachsv
+        \end{beamercolorbox}
+      \end{minipage}\hfill
+      \begin{minipage}[t]{.48\linewidth}
+        \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=0.6em,center]{cover people box}
+          {\small\bfseries\color{primaryblue} Giảng viên hướng dẫn}\\[0.25em]
+          \small\danhsachgv
+        \end{beamercolorbox}
+      \end{minipage}
+    \end{minipage}%
+  }\par
+  \vfill
+
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north,inner sep=0pt] at (current page.north) {%
+      \begin{beamercolorbox}[wd=\paperwidth,ht=3.0ex,dp=1.25ex,center]{frametitle}
+        \scriptsize\mamh\quad -- \quad\tenmonhoc
+      \end{beamercolorbox}%
+    };
+    \node[anchor=south,inner sep=0pt] at (current page.south) {%
+      \begin{beamercolorbox}[wd=\paperwidth,ht=3.0ex,dp=1.25ex,center]{frametitle}
+        \scriptsize TP. Hồ Chí Minh, \ngaythang
+      \end{beamercolorbox}%
+    };
+  \end{tikzpicture}
+\end{frame}

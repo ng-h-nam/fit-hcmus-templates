@@ -1,0 +1,49 @@
+\section{Kiến trúc và thiết kế}
+
+\begin{frame}{Kiến trúc phân tầng}
+  \centering
+  \resizebox{0.96\linewidth}{!}{%
+    \begin{tikzpicture}[
+      node distance=0.48cm,
+      layer/.style={draw=primaryblue,fill=lightblue,rounded corners,
+        minimum width=8.2cm,minimum height=0.78cm,text width=7.8cm,
+        align=center,font=\small},
+      link/.style={-{Stealth[length=2mm]},draw=accentteal,thick,
+        shorten >=2pt,shorten <=2pt}
+    ]
+      \node[layer] (ui) {Tầng giao diện\\\scriptsize Tiếp nhận yêu cầu và trình bày kết quả};
+      \node[layer,below=of ui] (app) {Tầng nghiệp vụ\\\scriptsize Điều phối luồng xử lý và kiểm tra quy tắc};
+      \node[layer,below=of app] (data) {Tầng dữ liệu\\\scriptsize Lưu trữ, truy vấn và quản lý dữ liệu};
+      \draw[link] (ui.south) -- (app.north);
+      \draw[link] (app.south) -- (data.north);
+    \end{tikzpicture}%
+  }
+  \vspace{0.3em}
+  {\scriptsize Thay tên tầng và mô tả theo kiến trúc thực tế của đề tài.}
+\end{frame}
+
+\begin{frame}{Luồng xử lý / Pipeline}
+  \centering
+  \resizebox{0.96\linewidth}{!}{%
+    \begin{tikzpicture}[
+      node distance=0.42cm and 0.42cm,
+      pipelinebox/.style={draw=accentteal,fill=lightblue,rounded corners,
+        minimum width=2.65cm,minimum height=1.0cm,text width=2.45cm,
+        align=center,font=\small},
+      link/.style={-{Stealth[length=2mm]},draw=primaryblue,thick,
+        shorten >=2pt,shorten <=2pt}
+    ]
+      \node[pipelinebox] (input) {Đầu vào\\\scriptsize Dữ liệu ban đầu};
+      \node[pipelinebox,right=of input] (clean) {Tiền xử lý\\\scriptsize Chuẩn hóa và kiểm tra};
+      \node[pipelinebox,right=of clean] (process) {Xử lý\\\scriptsize Áp dụng phương pháp};
+      \node[pipelinebox,right=of process] (output) {Đầu ra\\\scriptsize Kết quả đánh giá};
+      \draw[link] (input.east) -- (clean.west);
+      \draw[link] (clean.east) -- (process.west);
+      \draw[link] (process.east) -- (output.west);
+    \end{tikzpicture}%
+  }
+  \vspace{0.45em}
+  \begin{block}{Mô tả}
+    \small Bổ sung điều kiện đầu vào, bước xử lý chính và tiêu chí tạo đầu ra.
+  \end{block}
+\end{frame}

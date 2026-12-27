@@ -1,0 +1,46 @@
+% Template: FIT-HCMUS LaTeX Templates
+% Author: Hoang-Nam Nguyen
+% Source: https://github.com/ng-h-nam/fit-hcmus-templates
+
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\newcommand{\tenmonhoc}{Môn ABCD}
+\newcommand{\mamh}{CSC123456}
+\newcommand{\tendetai}{ĐỀ TÀI ABCXYZ: \\ Nghiên cứu cách để AI làm đồ án}
+\newcommand{\tendetaiNgan}{ABCXYZ}
+\newcommand{\tenSVngan}{Nguyễn Hoàng Nam}
+\newcommand{\ngaythang}{\today}
+\newcommand{\danhsachsv}{%
+  25122xxx -- Nguyễn Hoàng Nam\\[-0.15em]
+  {\scriptsize\texttt{mssv@student.hcmus.edu.vn}}%
+}
+\newcommand{\danhsachgv}{%
+  Học vị. Họ và tên\\[-0.15em]
+  {\scriptsize\texttt{ten\_gv@fit.hcmus.edu.vn}}%
+}
+
+\input{preamble.tex}
+
+\title[\tendetaiNgan]{\tendetai}
+\author[\tenSVngan]{\danhsachsv}
+\institute[\tenmonhoc]{%
+  TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN, ĐHQG-HCM\\
+  KHOA CÔNG NGHỆ THÔNG TIN
+}
+\date[\ngaythang]{}
+
+\begin{document}
+\input{titlepage.tex}
+
+\begin{frame}{Nội dung báo cáo}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\input{sections/01_gioithieu.tex}
+\input{sections/02_kientruc_thietke.tex}
+\input{sections/03_thuattoan_caidat.tex}
+\input{sections/04_thucnghiem.tex}
+\input{sections/05_ketluan.tex}
+\input{sections/06_tailieuthamkhao.tex}
+
+\end{document}
