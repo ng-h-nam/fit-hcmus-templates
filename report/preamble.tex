@@ -1,0 +1,129 @@
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \usepackage[vietnamese]{babel}
+\fi
+
+\usepackage[a4paper,left=0.85in,right=0.85in,top=0.9in,bottom=0.8in,headheight=16pt]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{etoolbox}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,fit,backgrounds,calc}
+\pgfdeclarelayer{background}
+\pgfsetlayers{background,main}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[unicode=true]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{primaryblue}{RGB}{15,43,70}
+\definecolor{accentteal}{RGB}{22,105,117}
+\definecolor{lightblue}{RGB}{235,243,248}
+\definecolor{lightgray}{RGB}{246,248,250}
+\definecolor{warnbg}{RGB}{255,246,226}
+\definecolor{warnfg}{RGB}{142,81,0}
+\definecolor{bordergray}{RGB}{190,198,205}
+\definecolor{bglight}{RGB}{250,251,252}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primaryblue,
+  urlcolor=accentteal,
+  citecolor=primaryblue,
+  pdfborder={0 0 0}
+}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.15em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.15em,topsep=0.25em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\todo}[1]{\begingroup\raggedright\textcolor{warnfg}{\textbf{[CẦN BỔ SUNG: #1]}}\endgroup}
+\newcommand{\statusdone}{\textbf{Hoàn thành}}
+\newcommand{\statuspartial}{\textbf{Đang thực hiện}}
+\newcommand{\statuspending}{\textbf{Chưa thực hiện}}
+
+\floatname{algorithm}{Thuật toán}
+\algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}
+\algrenewcommand\algorithmicensure{\textbf{Đầu ra:}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình}
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{8pt}
+\setlength{\cftbeforesecskip}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Khoa Công nghệ Thông tin}
+\rhead{\small Môn học: \tenmonhoc}
+\cfoot{Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\lstdefinestyle{code}{
+  backgroundcolor=\color{bglight},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{primaryblue}\bfseries,
+  commentstyle=\color{OliveGreen}\itshape,
+  stringstyle=\color{BrickRed},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{bordergray},
+  columns=fullflexible,
+  captionpos=b
+}
+\lstset{style=code}
+\lstdefinelanguage{SQL}{
+  morekeywords={SELECT,FROM,WHERE,JOIN,LEFT,RIGHT,INNER,ON,INSERT,INTO,VALUES,UPDATE,SET,DELETE,CREATE,TABLE,PRIMARY,KEY,ORDER,BY,GROUP,AS,AND,OR,NULL,NOT},
+  sensitive=false,
+  morecomment=[l]{--},
+  morestring=[b]'
+}
+\lstdefinelanguage{JSON}{
+  morestring=[b]",
+  morecomment=[l]{//},
+  morekeywords={true,false,null},
+  sensitive=true
+}
+
+% Dùng \nolinkurl{...} cho URL hoặc đường dẫn dài để cho phép ngắt dòng.

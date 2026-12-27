@@ -1,0 +1,43 @@
+\documentclass[a4paper,12pt,oneside]{article}
+
+% Thông tin dùng chung cho trang bìa và phần đầu trang.
+\newcommand{\tenmonhoc}{[Tên môn học]}
+\newcommand{\mamh}{[Mã học phần, VD: CSCXXXXX]}
+\newcommand{\loaiBaocao}{BÁO CÁO ĐỒ ÁN MÔN HỌC}
+\newcommand{\tendetai}{[Tên đề tài đồ án]}
+\newcommand{\tengv}{[Danh sách giảng viên hướng dẫn]}
+\newcommand{\danhsachsv}{[MSSV -- Họ và tên]}
+\newcommand{\ngaythang}{\today}
+
+\input{preamble.tex}
+
+\begin{document}
+\input{titlepage.tex}
+
+\pagenumbering{roman}
+\pagestyle{plain}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\input{sections/00_loimodau.tex}
+\input{sections/01_kehoach_phancong.tex}
+\input{sections/02_datvande.tex}
+\input{sections/03_kientruc_thietke.tex}
+\input{sections/04_thuattoan_caidat.tex}
+\input{sections/05_thucnghiem.tex}
+\input{sections/06_danhgia_baomat.tex}
+\input{sections/07_ketluan.tex}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/08_khaibao_ai.tex}
+
+\end{document}

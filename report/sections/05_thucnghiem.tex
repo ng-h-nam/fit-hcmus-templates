@@ -1,0 +1,58 @@
+\section{Thực nghiệm và đánh giá}
+
+\subsection{Môi trường và phương pháp}
+Ghi rõ cấu hình phần cứng, phần mềm, phiên bản, dữ liệu đầu vào, quy trình đo,
+số lần lặp và cách tổng hợp. Nêu các yếu tố có thể ảnh hưởng tới kết quả.
+
+\subsection{Kết quả định lượng}
+Bảng~\ref{tab:measurements} minh họa bảng nhiều cột số liệu có thể co theo
+chiều rộng trang.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Phương án} & \textbf{Lần 1} & \textbf{Lần 2} & \textbf{Lần 3} & \textbf{Trung bình} & \textbf{Độ lệch chuẩn} & \textbf{Đơn vị}\\
+\midrule
+A & [--] & [--] & [--] & [--] & [--] & [đơn vị]\\
+B & [--] & [--] & [--] & [--] & [--] & [đơn vị]\\
+\bottomrule
+\end{tabular}}
+\caption{Mẫu trình bày số liệu thực nghiệm.}
+\label{tab:measurements}
+\end{table}
+\todo{Thay chỗ trống bằng số liệu đã đo; không suy diễn kết quả khi chưa có phép đo.}
+
+\subsection{So sánh phương án}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}YYY@{}}
+\toprule
+\textbf{Tiêu chí} & \textbf{Phương án A} & \textbf{Phương án B} & \textbf{Phương án được chọn}\\
+\midrule
+Độ chính xác / mức đáp ứng & [Nhận xét hoặc số liệu] & [Nhận xét hoặc số liệu] & [Nhận xét có căn cứ]\\
+Chi phí triển khai & [Ước lượng / đo lường] & [Ước lượng / đo lường] & [Đánh đổi]\\
+Khả năng mở rộng & [Đánh giá] & [Đánh giá] & [Đánh giá]\\
+Tổng hợp & [Điểm / nhận định] & [Điểm / nhận định] & [Lý do chọn]\\
+\bottomrule
+\end{tabularx}
+\caption{Ma trận so sánh định tính hoặc định lượng.}
+\label{tab:alternatives}
+\end{table}
+
+\subsection{Phân tích ablation}
+Khi phù hợp, lần lượt tắt hoặc thay một thành phần để đo tác động của thành
+phần đó. Giữ nguyên các yếu tố còn lại và mô tả cấu hình đối chứng.
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}Yp{2.5cm}Y@{}}
+\toprule
+\textbf{Cấu hình} & \textbf{Thành phần thay đổi} & \textbf{Chỉ số} & \textbf{Nhận xét}\\
+\midrule
+Đầy đủ & [Cấu hình tham chiếu] & [Giá trị] & [Kết quả]\\
+Không có thành phần X & [Một thay đổi duy nhất] & [Giá trị] & [Tác động quan sát được]\\
+\bottomrule
+\end{tabularx}
+\caption{Khung phân tích ablation.}
+\label{tab:ablation}
+\end{table}

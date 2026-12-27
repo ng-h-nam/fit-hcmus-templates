@@ -1,0 +1,46 @@
+\section{Bối cảnh, mục tiêu và yêu cầu}
+
+\subsection{Bối cảnh và mục tiêu}
+Mô tả vấn đề thực tế hoặc học thuật mà đồ án hướng đến giải quyết. Nêu đối
+tượng sử dụng, nhu cầu chính và lý do lựa chọn hướng tiếp cận.
+
+\subsection{Phạm vi và giả định}
+\begin{itemize}
+  \item \textbf{Trong phạm vi:} [Chức năng, nền tảng và đối tượng được xem xét.]
+  \item \textbf{Ngoài phạm vi:} [Các vấn đề không được giải quyết trong đồ án.]
+  \item \textbf{Giả định:} [Điều kiện đầu vào, môi trường hoặc ràng buộc.]
+\end{itemize}
+
+\subsection{Yêu cầu và tiêu chí nghiệm thu}
+Bảng~\ref{tab:req} là ma trận truy vết từ yêu cầu tới cách xác minh.
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}p{1.0cm}p{2.4cm}Yp{3.0cm}p{2.0cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Nhóm} & \textbf{Mô tả yêu cầu} & \textbf{Cách kiểm tra} & \textbf{Trạng thái}\\
+\midrule
+R1 & Chức năng & [Mô tả một hành vi có thể kiểm chứng.] & [Ca kiểm thử / minh chứng] & \statuspending\\
+R2 & Hiệu năng & [Nêu ngưỡng đo và điều kiện đo.] & [Phép đo lặp lại] & \statuspending\\
+R3 & Chất lượng & [Nêu yêu cầu về độ tin cậy, khả năng dùng hoặc bảo trì.] & [Tiêu chí đánh giá] & \statuspending\\
+\bottomrule
+\end{tabularx}
+\caption{Ma trận yêu cầu và tiêu chí xác minh.}
+\label{tab:req}
+\end{table}
+
+\subsection{Mô hình hóa bài toán}
+Nếu bài toán cần biểu diễn đại lượng hoặc ràng buộc, định nghĩa ký hiệu trước
+khi lập công thức. Ví dụ, điểm đánh giá tổng hợp có thể được mô tả như sau:
+\begin{equation}
+  S = \sum_{i=1}^{n} w_i s_i,\qquad
+  \sum_{i=1}^{n} w_i = 1,\quad w_i \geq 0.
+\end{equation}
+Trong đó \(s_i\) là điểm tiêu chí thứ \(i\), còn \(w_i\) là trọng số tương ứng.
+Ví dụ trích dẫn BibTeX: \cite{lamport1994latex}.
+
+\begin{align*}
+  \text{Đầu vào:}\quad & X = \{x_1,x_2,\ldots,x_n\},\\
+  \text{Đầu ra:}\quad & y = f(X),\\
+  \text{Ràng buộc:}\quad & y \in \mathcal{Y}.
+\end{align*}
+\todo{Thay mô hình minh họa bằng ký hiệu, công thức và ràng buộc đúng với đề tài.}

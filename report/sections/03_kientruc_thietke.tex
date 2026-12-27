@@ -1,0 +1,107 @@
+\section{Kiến trúc và thiết kế}
+
+\subsection{Kiến trúc phân tầng}
+Hình~\ref{fig:layers} minh họa cách tách giao diện, nghiệp vụ và dữ liệu; điều
+chỉnh số tầng cùng quan hệ phụ thuộc cho phù hợp với hệ thống.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  layer/.style={draw=primaryblue,fill=lightblue,rounded corners,minimum width=8cm,minimum height=0.85cm,align=center},
+  flow/.style={-{Stealth[length=2.5mm]},thick,draw=accentteal}
+]
+\node[layer] (ui) at (0,2.2) {Tầng giao diện / tương tác};
+\node[layer] (service) at (0,1.0) {Tầng xử lý nghiệp vụ};
+\node[layer] (data) at (0,-0.2) {Tầng dữ liệu / tích hợp};
+\draw[flow] (ui)--(service);
+\draw[flow] (service)--(data);
+\begin{pgfonlayer}{background}
+  \node[draw=bordergray,dashed,rounded corners,fit=(ui)(service)(data),inner sep=0.35cm] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+\caption{Sơ đồ kiến trúc phân tầng mẫu.}
+\label{fig:layers}
+\end{figure}
+
+\subsection{Luồng xử lý}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.6cm,
+  procbox/.style={draw=primaryblue,fill=lightblue,rounded corners,minimum width=2.8cm,text width=2.8cm,minimum height=0.8cm,align=center,font=\small},
+  arrow/.style={-{Stealth[length=2.5mm]},thick}
+]
+\node[procbox] (input) {Tiếp nhận đầu vào};
+\node[procbox,right=of input] (validate) {Kiểm tra / chuẩn hóa};
+\node[procbox,right=of validate] (process) {Xử lý};
+\node[procbox,right=of process] (output) {Trả kết quả};
+\draw[arrow] (input)--(validate);
+\draw[arrow] (validate)--(process);
+\draw[arrow] (process)--(output);
+\end{tikzpicture}
+\caption{Luồng xử lý tổng quát.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Mô hình lớp UML}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  class/.style={draw=primaryblue,fill=white,rectangle split,rectangle split parts=3,minimum width=3.1cm,align=left,font=\small},
+  rel/.style={draw,thick}
+]
+\node[class] (base) at (0,0) {\textbf{ThànhPhầnCơSở}\nodepart{second}-- thuộc tính chung\nodepart{third}+ xử lý()};
+\node[class] (module) at (-3.7,-2.5) {\textbf{PhânHệA}\nodepart{second}-- dữ liệu A\nodepart{third}+ thực thiA()};
+\node[class] (record) at (3.7,-2.5) {\textbf{BảnGhi}\nodepart{second}-- mã định danh\nodepart{third}+ kiểm tra()};
+\draw[rel,-{Triangle}] (module.north)--(base.south);
+\draw[rel,-{Diamond}] (base.south east)--node[right,font=\scriptsize]{hợp thành} (record.north west);
+\draw[rel,-{Latex}] (module.east)--node[below,font=\scriptsize]{liên kết} (record.west);
+\end{tikzpicture}
+\caption{Ví dụ lớp, kế thừa, hợp thành và liên kết.}
+\label{fig:uml}
+\end{figure}
+
+\subsection{Biểu đồ tuần tự}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.6cm,y=0.75cm,>=Stealth]
+\foreach \x/\name in {0/Người dùng,1/Ứng dụng,2/Dịch vụ}
+  \node[align=center] at (\x,0.3) {\small \name};
+\draw[dashed] (0,-0.1)--(0,-6.4);
+\draw[dashed] (1,-0.1)--(1,-6.4);
+\draw[dashed] (2,-0.1)--(2,-6.4);
+\draw[->] (0,-1)--node[above,font=\scriptsize]{Gửi yêu cầu} (1,-1);
+\draw[->] (1,-1.9)--node[above,font=\scriptsize]{Xác thực / xử lý} (2,-1.9);
+\draw (-0.4,-2.35) rectangle (2.4,-6.4);
+\draw (-0.4,-4.55)--(2.4,-4.55);
+\node[anchor=north west,font=\scriptsize\bfseries,fill=white,inner sep=1pt] at (-0.38,-2.35) {alt};
+\node[anchor=west,font=\scriptsize] at (0.05,-2.75) {[Hợp lệ]};
+\draw[->] (2,-3.45)--node[above,font=\scriptsize]{Xác thực thành công} (1,-3.45);
+\draw[->] (1,-4.05)--node[above,font=\scriptsize]{Phản hồi thành công} (0,-4.05);
+\node[anchor=west,font=\scriptsize] at (0.05,-4.85) {[Không hợp lệ]};
+\draw[->] (2,-5.5)--node[above,font=\scriptsize]{Yêu cầu không hợp lệ} (1,-5.5);
+\draw[->] (1,-6.1)--node[above,font=\scriptsize]{Thông báo lỗi} (0,-6.1);
+\end{tikzpicture}
+\caption{Trao đổi thông điệp có nhánh điều kiện.}
+\label{fig:sequence}
+\end{figure}
+
+\subsection{Biểu đồ trạng thái}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,
+  state/.style={draw=primaryblue,fill=lightblue,rounded corners,minimum width=2.5cm,minimum height=0.8cm,align=center}]
+\node[circle,fill=primaryblue,inner sep=2pt,label=above:{Bắt đầu}] (start) at (0,0) {};
+\node[state] (idle) at (3,0) {Sẵn sàng};
+\node[state] (active) at (7,0) {Đang xử lý};
+\node[state] (done) at (11,0) {Hoàn tất};
+\draw[->] (start)--(idle);
+\draw[->] (idle)--node[above=3pt,font=\scriptsize]{có yêu cầu} (active);
+\draw[->] (active)--node[above=3pt,font=\scriptsize]{thành công} (done);
+\draw[->] (active.north) to[out=135,in=45,looseness=1.1]
+  node[pos=0.5,above=10pt,font=\scriptsize]{thử lại} (idle.north);
+\draw[->] (done.south)--(11,-2)
+  --node[below,font=\scriptsize]{yêu cầu mới} (3,-2)--(idle.south);
+\end{tikzpicture}
+\caption{Máy trạng thái mẫu.}
+\label{fig:state}
+\end{figure}

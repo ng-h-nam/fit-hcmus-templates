@@ -1,0 +1,105 @@
+\section{Thuật toán và hiện thực}
+
+\subsection{Mã giả}
+Thuật toán~\ref{alg:sample} là khung trình bày thuật toán; thay các bước minh
+họa bằng quy trình của đồ án.
+\begin{algorithm}[H]
+\caption{Quy trình xử lý đầu vào mẫu}
+\label{alg:sample}
+\begin{algorithmic}[1]
+\Require Dữ liệu đầu vào \(x\), bộ quy tắc \(R\)
+\Ensure Kết quả xử lý \(y\)
+\State Kiểm tra cấu trúc và tính hợp lệ của \(x\)
+\If{\(x\) không hợp lệ}
+  \State Trả về thông báo lỗi phù hợp
+\Else
+  \State Chuẩn hóa \(x\)
+  \State Tính \(y\) theo \(R\)
+\EndIf
+\State \Return \(y\)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Mệnh đề và chứng minh}
+\textbf{Mệnh đề.} [Phát biểu một tính chất cần chứng minh của thuật toán hoặc
+thiết kế.]
+
+\textbf{Chứng minh.} [Nêu giả thiết, các bước lập luận và kết luận. Nếu không có
+mệnh đề hình thức, thay tiểu mục này bằng giải thích kỹ thuật phù hợp.]
+
+\subsection{Ví dụ triển khai}
+\noindent\fbox{\begin{minipage}{0.96\textwidth}
+\textbf{Tóm tắt quyết định thiết kế}\\
+\textbf{Lựa chọn:} [Mô tả lựa chọn.] \qquad
+\textbf{Lý do:} [Nêu lý do và đánh đổi.]\\
+\textbf{Tác động:} [Nêu ảnh hưởng tới yêu cầu hoặc thành phần liên quan.]
+\end{minipage}}
+
+\begin{lstlisting}[language=Python,caption={Khung xử lý dữ liệu bằng Python}]
+def process_item(item, rules):
+    """Validate and process one item using the selected rules."""
+    if not is_valid(item):
+        raise ValueError("Invalid input")
+    normalized = normalize(item)
+    return apply_rules(normalized, rules)
+\end{lstlisting}
+
+\begin{lstlisting}[language=C++,caption={Khung hàm C++}]
+Result process(const Input& input) {
+    if (!is_valid(input)) {
+        return Result::error("Invalid input");
+    }
+    return apply_rules(normalize(input));
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Khung truy vấn SQL}]
+SELECT item_id, status
+FROM items
+WHERE status = 'active'
+ORDER BY item_id;
+\end{lstlisting}
+
+\begin{lstlisting}[language=JSON,caption={Khung cấu hình JSON}]
+{
+  "name": "sample",
+  "enabled": true,
+  "options": []
+}
+\end{lstlisting}
+
+\subsection{Ảnh và minh chứng}
+Hình~\ref{fig:single} là khung ảnh đơn. Khi có ảnh, có thể thay \verb|\fbox|
+bằng \verb|\includegraphics| và chỉ định ảnh bằng
+\nolinkurl{Resources/images/ten-anh.png}.
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][4cm][c]{0.78\textwidth}{\centering [CẦN BỔ SUNG: ảnh chụp màn hình hoặc minh chứng]}}
+\caption{Khung giữ chỗ cho một ảnh.}
+\label{fig:single}
+\end{figure}
+
+Hai ảnh đặt cạnh nhau bằng các \texttt{minipage}:
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.47\textwidth}
+\centering\fbox{\parbox[c][3cm][c]{0.95\linewidth}{\centering [Ảnh thứ nhất]}}
+\caption{Minh chứng thứ nhất.}
+\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}
+\centering\fbox{\parbox[c][3cm][c]{0.95\linewidth}{\centering [Ảnh thứ hai]}}
+\caption{Minh chứng thứ hai.}
+\end{minipage}
+\end{figure}
+
+Lưới nhiều ảnh có thể dàn bằng \texttt{tabular}:
+\begin{figure}[H]
+\centering
+\begin{tabular}{cc}
+\fbox{\parbox[c][2.5cm][c]{0.38\textwidth}{\centering [Ảnh A]}} &
+\fbox{\parbox[c][2.5cm][c]{0.38\textwidth}{\centering [Ảnh B]}}\\[0.5em]
+\fbox{\parbox[c][2.5cm][c]{0.38\textwidth}{\centering [Ảnh C]}} &
+\fbox{\parbox[c][2.5cm][c]{0.38\textwidth}{\centering [Ảnh D]}}
+\end{tabular}
+\caption{Lưới minh chứng nhiều ảnh.}
+\end{figure}

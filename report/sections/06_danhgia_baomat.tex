@@ -1,0 +1,46 @@
+\section{Đánh giá, rủi ro và bảo mật}
+
+\subsection{Phân tích rủi ro}
+Bảng~\ref{tab:risks} có thể dùng như khung phân tích rủi ro hoặc mối đe dọa.
+Mô tả biện pháp giảm thiểu và trạng thái còn lại, không chỉ liệt kê tên rủi ro.
+\begin{longtable}{@{}p{1.0cm}p{2.2cm}p{5.2cm}p{4.4cm}p{2.0cm}@{}}
+\caption{Mẫu phân tích rủi ro và biện pháp xử lý.}\label{tab:risks}\\
+\toprule
+\textbf{ID} & \textbf{Nhóm} & \textbf{Mô tả / tác động} & \textbf{Biện pháp / kiểm chứng} & \textbf{Trạng thái}\\
+\midrule
+\endfirsthead
+\caption[]{Mẫu phân tích rủi ro (tiếp theo).}\\
+\toprule
+\textbf{ID} & \textbf{Nhóm} & \textbf{Mô tả / tác động} & \textbf{Biện pháp / kiểm chứng} & \textbf{Trạng thái}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\small Còn tiếp ở trang sau}\\
+\endfoot
+\bottomrule
+\endlastfoot
+RK1 & [Giả mạo] & [Tài khoản, thành phần hoặc thông điệp có thể bị mạo danh.] & [Biện pháp xác thực và phép kiểm chứng.] & \statuspending\\
+RK2 & [Sửa đổi trái phép] & [Dữ liệu hoặc cấu hình có thể bị thay đổi.] & [Kiểm soát toàn vẹn và phục hồi.] & \statuspending\\
+RK3 & [Chối bỏ hành động] & [Hành động quan trọng có thể thiếu dấu vết kiểm tra.] & [Nhật ký, thời điểm và cách đối soát.] & \statuspending\\
+RK4 & [Lộ thông tin] & [Dữ liệu nhạy cảm hoặc bí mật có thể bị truy cập.] & [Phân quyền, bảo vệ lưu trữ và truyền nhận.] & \statuspending\\
+RK5 & [Từ chối dịch vụ] & [Tài nguyên có thể bị làm quá tải hoặc gián đoạn.] & [Giới hạn tài nguyên và phương án phục hồi.] & \statuspending\\
+RK6 & [Nâng quyền] & [Tác nhân có thể vượt quyền được cấp.] & [Nguyên tắc đặc quyền tối thiểu và kiểm thử quyền.] & \statuspending\\
+\end{longtable}
+
+\subsection{Tiêu chí nghiệm thu và giới hạn}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}p{1.0cm}Yp{3.1cm}p{2.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Tiêu chí nghiệm thu} & \textbf{Minh chứng} & \textbf{Trạng thái}\\
+\midrule
+A1 & [Kết quả có thể quan sát và đo được.] & [Tệp / ca kiểm thử] & \statusdone\\
+A2 & [Tiêu chí đang được hoàn thiện.] & [Minh chứng dự kiến] & \statuspartial\\
+A3 & [Tiêu chí chưa bắt đầu kiểm chứng.] & [Cách xác minh] & \statuspending\\
+\bottomrule
+\end{tabularx}
+\caption{Theo dõi tiêu chí nghiệm thu.}
+\label{tab:acceptance}
+\end{table}
+
+\todo{Bổ sung sơ đồ đe dọa, giả định tin cậy và giới hạn bảo mật phù hợp với đề tài.}
